@@ -99,6 +99,19 @@ function put() {
     get_id($id);
 }
 
+function method_delete() {
+    global $pdo;
+    $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
+    $id = intval($_GET["id"]);
+    $result = $stmt->execute([$id]);
+    if (!$result) {
+        http_response_code(404);
+        echo json_encode(["error" => "not found"]);
+        return;
+    }
+    echo json_encode(["deleted" => true]);
+}
+
 if ($method === "GET") {
     get();
 } elseif ($method === "POST") {
@@ -106,7 +119,5 @@ if ($method === "GET") {
 } elseif ($method === "PUT") {
     put();
 } elseif ($method === "DELETE") {
-    $stmt = $pdo->prepare("DELETE FROM users WHERE id = ?");
-    $stmt->execute([$data["id"]]);
-    echo json_encode(["deleted" => $stmt->rowCount()]);
+    method_delete();
 }
