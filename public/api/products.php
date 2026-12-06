@@ -64,8 +64,8 @@ function post() {
     $stmt = $pdo->prepare("INSERT INTO products (name, price, stock) VALUES (?, ?, ?);");
     $values = [
         htmlspecialchars($data["name"]),
-        htmlspecialchars($data["price"]),
-        htmlspecialchars($data["stock"])
+        htmlspecialchars(strval($data["price"])),
+        htmlspecialchars(strval($data["stock"]))
     ];
     $result = $stmt->execute($values);
     http_response_code(201);
@@ -83,8 +83,8 @@ function put() {
     $stmt = $pdo->prepare("UPDATE products SET name = ?, price = ?, stock = ? WHERE id = ?;");
     $values = [
         htmlspecialchars($data["name"]),
-        htmlspecialchars($data["price"]),
-        htmlspecialchars($data["stock"]),
+        htmlspecialchars(strval($data["price"])),
+        htmlspecialchars(strval($data["stock"])),
         $id
     ];
     $result = $stmt->execute($values);
