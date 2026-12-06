@@ -19,7 +19,7 @@ $data = json_decode(file_get_contents("php://input"), true);
 
 function get_id(int $id) {
     global $pdo;
-    $stmt = $pdo->prepare("SELECT id, name, price, stock FROM products WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT id, name, price, stock FROM products WHERE id = ?;");
     $stmt->execute([$id]);
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($result) {
@@ -34,7 +34,7 @@ function get_id(int $id) {
 function get() {
     global $pdo;
     if (!isset($_GET["id"])) {
-        $users = $pdo->query("SELECT id, name, price, stock FROM products")->fetchAll(PDO::FETCH_ASSOC);
+        $users = $pdo->query("SELECT id, name, price, stock FROM products;")->fetchAll(PDO::FETCH_ASSOC);
         echo json_encode($users);
         return;
     }
@@ -64,7 +64,7 @@ function post() {
         return;
     }
 
-    $stmt = $pdo->prepare("INSERT INTO products (name, price, stock) VALUES (?, ?, ?)");
+    $stmt = $pdo->prepare("INSERT INTO products (name, price, stock) VALUES (?, ?, ?);");
     $values = [
         htmlspecialchars($data["name"]),
         htmlspecialchars($data["price"]),
@@ -83,7 +83,7 @@ function put() {
     }
 
     $id = intval($_GET["id"]);
-    $stmt = $pdo->prepare("UPDATE products SET name = ?, price = ?, stock = ? WHERE id = ?");
+    $stmt = $pdo->prepare("UPDATE products SET name = ?, price = ?, stock = ? WHERE id = ?;");
     $values = [
         htmlspecialchars($data["name"]),
         htmlspecialchars($data["price"]),
@@ -101,7 +101,7 @@ function put() {
 
 function method_delete() {
     global $pdo;
-    $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
+    $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?;");
     $id = intval($_GET["id"]);
     $result = $stmt->execute([$id]);
     if (!$result) {
