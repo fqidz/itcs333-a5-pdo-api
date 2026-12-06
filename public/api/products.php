@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 
 /**
  * ITCS333 A5 starter — implement the products CRUD API per README contract.
@@ -98,10 +101,11 @@ function put() {
 
 function method_delete() {
     global $pdo;
-    $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?;");
     $id = intval($_GET["id"]);
-    $result = $stmt->execute([$id]);
-    if (!$result) {
+
+    $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?;");
+    $stmt->execute([$id]);
+    if ($stmt->rowCount() === 0) {
         http_response_code(404);
         echo json_encode(["error" => "not found"]);
         return;
