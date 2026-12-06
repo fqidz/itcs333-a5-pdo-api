@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 
 /**
  * ITCS333 A5 starter — implement the products CRUD API per README contract.
@@ -30,13 +33,12 @@ function get_id(int $id) {
 
 function get() {
     global $pdo;
-    if (isset($_GET["id"])) {
-        get_id(intval($_GET["id"]));
+    if (!isset($_GET["id"])) {
+        $users = $pdo->query("SELECT id, name, price, stock FROM products;")->fetchAll(PDO::FETCH_ASSOC);
+        echo json_encode($users);
         return;
     }
-    $users = $pdo->query("SELECT id, name, price, stock FROM products;")->fetchAll(PDO::FETCH_ASSOC);
-    echo json_encode($users);
-    return;
+    get_id(intval($_GET["id"]));
 }
 
 function verify_post() {
