@@ -42,7 +42,7 @@ function verify_post() {
     global $data;
     $errors = [];
     foreach (["name", "price", "stock"] as $e) {
-        if (!isset($data[$e]) || trim($data[$e]) === "") {
+        if (!isset($data[$e]) || trim((string)$data[$e]) === "") {
             $errors[$e] = "should not be empty";
         }
     }
@@ -63,9 +63,9 @@ function post() {
 
     $stmt = $pdo->prepare("INSERT INTO products (name, price, stock) VALUES (?, ?, ?);");
     $values = [
-        htmlspecialchars($data["name"]),
-        htmlspecialchars(strval($data["price"])),
-        htmlspecialchars(strval($data["stock"]))
+        htmlspecialchars((string)$data["name"]),
+        htmlspecialchars((string)$data["price"]),
+        htmlspecialchars((string)$data["stock"])
     ];
     $result = $stmt->execute($values);
     http_response_code(201);
@@ -82,9 +82,9 @@ function put() {
     $id = intval($_GET["id"]);
     $stmt = $pdo->prepare("UPDATE products SET name = ?, price = ?, stock = ? WHERE id = ?;");
     $values = [
-        htmlspecialchars($data["name"]),
-        htmlspecialchars(strval($data["price"])),
-        htmlspecialchars(strval($data["stock"])),
+        htmlspecialchars((string)$data["name"]),
+        htmlspecialchars((string)$data["price"]),
+        htmlspecialchars((string)$data["stock"]),
         $id
     ];
     $result = $stmt->execute($values);
