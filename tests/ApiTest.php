@@ -51,15 +51,15 @@ final class ApiTest extends TestCase
         if ($json !== null) {
             $opt['http']['content'] = json_encode($json);
         }
-        echo "===============================";
-        echo $opt;
+        echo "===============================\n";
+        print_r($opt);
         $ctx = stream_context_create($opt);
         $body = file_get_contents(self::$base . $qs, false, $ctx);
         $code = 0;
         if (isset($http_response_header[0]) && preg_match('#\s(\d{3})\s#', $http_response_header[0], $m)) $code = (int) $m[1];
-        echo $code;
-        echo $json_decode((string) $body, true);
-        echo "===============================";
+        echo "$code\n";
+        echo($body);
+        echo "===============================\n";
         return [$code, json_decode((string) $body, true)];
     }
 
